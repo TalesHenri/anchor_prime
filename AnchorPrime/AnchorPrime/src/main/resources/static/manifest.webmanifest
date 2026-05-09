@@ -1,0 +1,22 @@
+{
+  "name": "Portal Demo | Controle de Brindes",
+  "short_name": "Cliente Alpha Fornecedor Beta",
+  "description": "Portal de controle de pedidos de brindes entre Cliente Alpha e Fornecedor Beta",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#003247",
+  "theme_color": "#003247",
+  "categories": ["business"],
+  "icons": [
+    {
+      "src": "/portal-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
+
+

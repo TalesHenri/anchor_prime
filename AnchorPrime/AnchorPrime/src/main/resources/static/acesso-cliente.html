@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acessar Sistema Portal Demo</title>
+  <style>
+    :root {
+      --navy: #003247;
+      --pink: #e51369;
+      --teal: #00b3b0;
+      --white: #ffffff;
+      --soft: #f5f8fa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--navy);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.4);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--navy) 0%, #005577 100%);
+      padding: 36px 32px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--pink), #ff4d9e);
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .logo-text h1 {
+      color: var(--white);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .logo-text span {
+      color: rgba(255,255,255,0.6);
+      font-size: 13px;
+    }
+
+    .Fornecedor Beta-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--pink), #ff4d9e);
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .card-body {
+      padding: 32px;
+    }
+
+    .url-box {
+      background: var(--soft);
+      border: 2px solid #e0e7ef;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .url-box .url-icon { font-size: 22px; }
+
+    .url-box .url-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .url-box .url-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #888;
+      margin-bottom: 2px;
+    }
+
+    .url-box .url-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      word-break: break-all;
+    }
+
+    .btn-acesso {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, var(--navy), #005577);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      margin-bottom: 24px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px rgba(0,50,71,0.3);
+    }
+
+    .btn-acesso:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,50,71,0.4);
+    }
+
+    .steps-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #888;
+      margin-bottom: 14px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--soft);
+      border-radius: 10px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      background: var(--navy);
+      color: white;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .step-text strong { color: var(--navy); }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 24px 0;
+    }
+
+    .android-steps, .ios-steps {
+      display: none;
+    }
+
+    .platform-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .ptab {
+      flex: 1;
+      padding: 8px;
+      border: 2px solid #e0e7ef;
+      background: white;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #888;
+      transition: all 0.15s;
+    }
+
+    .ptab.active {
+      border-color: var(--navy);
+      color: var(--navy);
+      background: #f0f6ff;
+    }
+
+    .platform-content { display: none; }
+    .platform-content.active { display: block; }
+
+    .footer-note {
+      margin-top: 20px;
+      padding: 12px 16px;
+      background: #fff8f0;
+      border-left: 3px solid var(--pink);
+      border-radius: 0 8px 8px 0;
+      font-size: 12px;
+      color: #666;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="card-header">
+    <div class="logo-row">
+      <div class="logo-icon">⚓</div>
+      <div class="logo-text">
+        <h1>Cliente Alpha</h1>
+        <span>Portal de Controle de Brindes</span>
+      </div>
+    </div>
+    <span class="Fornecedor Beta-badge">✦ Fornecedor Beta e Personalização</span>
+  </div>
+
+  <div class="card-body">
+    <div class="url-box">
+      <span class="url-icon">🔗</span>
+      <div class="url-info">
+        <div class="url-label">Endereço do sistema</div>
+        <div class="url-value" id="urlDisplay">Carregando...</div>
+      </div>
+    </div>
+
+    <a href="/" class="btn-acesso" id="btnAcesso">⚓ Abrir Sistema Agora</a>
+
+    <p class="steps-title">📱 Instalar atalho no celular</p>
+
+    <div class="platform-tabs">
+      <button class="ptab active" onclick="switchPlatform('android', this)">🤖 Android</button>
+      <button class="ptab" onclick="switchPlatform('ios', this)">🍎 iPhone</button>
+      <button class="ptab" onclick="switchPlatform('pc', this)">💻 PC</button>
+    </div>
+
+    <div id="platform-android" class="platform-content active">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Abra o link acima no <strong>Google Chrome</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Toque nos <strong>3 pontinhos ⋮</strong> no canto superior direito</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Selecione <strong>"Adicionar à tela inicial"</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Confirme tocando em <strong>"Adicionar"</strong> — o ícone aparecerá na tela inicial!</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="platform-ios" class="platform-content">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Abra o link no <strong>Safari</strong> (obrigatório no iPhone)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta ↑) na barra inferior</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Role a lista e toque em <strong>"Adicionar à Tela de Início"</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">Toque em <strong>"Adicionar"</strong> — o ícone aparecerá na tela inicial!</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="platform-pc" class="platform-content">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">Abra o link no <strong>Google Chrome</strong> ou <strong>Edge</strong></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">Clique no ícone de <strong>instalação ⊕</strong> na barra de endereço (à direita)</div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">Clique em <strong>"Instalar"</strong> — um atalho aparecerá na área de trabalho</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      ⚠️ O sistema funciona apenas quando o computador da Fornecedor Beta estiver ligado e conectado à mesma rede Wi-Fi.
+    </div>
+  </div>
+</div>
+
+<script>
+  // Detectar o IP atual do servidor e montar o link
+  const host = window.location.host;
+  const url = `http://${host}/`;
+  document.getElementById('urlDisplay').textContent = url;
+  document.getElementById('btnAcesso').href = url;
+
+  function switchPlatform(platform, btn) {
+    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.platform-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('platform-' + platform).classList.add('active');
+  }
+</script>
+</body>
+</html>
+
+
+

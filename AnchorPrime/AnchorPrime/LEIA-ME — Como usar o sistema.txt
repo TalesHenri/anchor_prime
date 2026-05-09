@@ -1,0 +1,211 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║        SISTEMA Portal Demo — MANUAL DE INSTALAÇÃO E USO          ║
+║              Controle de Pedidos de Brindes e Personalizados         ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ÍNDICE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. Como iniciar o sistema (computador da Fornecedor Beta)
+  2. Criar atalho no desktop (computador da Fornecedor Beta)
+  3. O que enviar para a Cliente Alpha
+  4. Instalar o app no celular da Fornecedor Beta
+  5. Instalar o app no celular da Cliente Alpha
+  6. Credenciais de acesso
+  7. Perguntas frequentes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1. COMO INICIAR O SISTEMA (COMPUTADOR DA Fornecedor Beta)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  O sistema roda no computador da Fornecedor Beta e fica acessível para a Cliente Alpha
+  enquanto o computador estiver ligado e na mesma rede.
+
+  INICIAR O SERVIDOR:
+  ───────────────────
+  1. Abra a pasta do sistema (PortalDemo)
+  2. Clique duas vezes em:  iniciar-sistema.bat
+  3. Uma janela preta abrirá — aguarde aparecer a mensagem:
+     "Started PortalDemoApplication"
+  4. O sistema está no ar! NÃO feche essa janela.
+
+  ⚠  Deixe essa janela aberta enquanto o sistema estiver em uso.
+  ⚠  O computador da Fornecedor Beta deve estar ligado e conectado ao Wi-Fi.
+
+  INICIALIZAÇÃO AUTOMÁTICA (opcional):
+  ─────────────────────────────────────
+  Para o sistema iniciar automaticamente junto com o Windows:
+  1. Clique com botão direito em:  instalar-inicializacao-usuario.ps1
+  2. Selecione "Executar com o PowerShell"
+  3. Pronto — o servidor iniciará automaticamente no próximo login.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  2. CRIAR ATALHO NO DESKTOP (COMPUTADOR DA Fornecedor Beta)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Para ter o ícone bonito do sistema direto na Área de Trabalho:
+
+  1. Certifique-se que o servidor está rodando (passo 1 acima)
+  2. Clique duas vezes em:  INSTALAR-ATALHO.bat
+  3. O ícone "Portal Demo" aparecerá na sua Área de Trabalho
+  4. Dê um clique duplo no ícone para abrir o sistema
+
+  O atalho abre o sistema diretamente no Chrome no modo "app"
+  (sem barra de endereço, como um aplicativo de verdade).
+
+  ✓ Arquivo do ícone: portal-icon.png
+    (não apague este arquivo — ele é usado pelo atalho)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  3. O QUE ENVIAR PARA A Cliente Alpha
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  A Cliente Alpha acessa o sistema pelo celular ou pelo computador deles,
+  mas o servidor fica NO computador da Fornecedor Beta.
+
+  PASSO A PASSO:
+  ──────────────
+  1. Com o servidor rodando, abra o Prompt de Comando (cmd) e digite:
+        ipconfig
+     Anote o número em "Endereço IPv4", por exemplo: SEU-IP-LOCAL
+
+  2. O endereço do sistema para a Cliente Alpha será:
+        http://SEU-IP-LOCAL:8080/
+     (substitua pelo seu IP real)
+
+  3. Envie para a Cliente Alpha via WhatsApp a mensagem abaixo:
+
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  MENSAGEM SUGERIDA PARA ENVIAR À Cliente Alpha:                        │
+  │                                                                  │
+  │  Olá! Acesso ao nosso sistema de controle de brindes:           │
+  │                                                                  │
+  │  🔗 http://SEU-IP:8080/                                         │
+  │                                                                  │
+  │  Usuário: [email cadastrado para a Cliente Alpha]                      │
+  │  Senha:   [senha cadastrada]                                     │
+  │                                                                  │
+  │  Para instalar o atalho no celular, acesse o link e siga        │
+  │  as instruções da tela. Funciona como um app!                   │
+  │                                                                  │
+  │  ⚠ Funciona apenas quando nosso computador estiver ligado.      │
+  └─────────────────────────────────────────────────────────────────┘
+
+  IMPORTANTE:
+  • A Cliente Alpha e a Fornecedor Beta precisam estar na mesma rede Wi-Fi, OU
+  • Você pode usar um serviço como o Ngrok para acesso externo.
+  • Se a Cliente Alpha estiver em outra rede (4G, Wi-Fi diferente),
+    veja a seção 7 — Perguntas Frequentes.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  4. INSTALAR O APP NO CELULAR DA Fornecedor Beta (proprietária)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  O sistema funciona como um PWA (Progressive Web App) — parece um
+  aplicativo instalado, mas é acessado pelo navegador.
+
+  ── NO ANDROID (Chrome): ───────────────────────────────────────────
+  1. Abra o Google Chrome no celular
+  2. Acesse:  http://SEU-IP:8080/
+  3. Toque nos 3 pontinhos ⋮ (canto superior direito)
+  4. Toque em "Adicionar à tela inicial"
+  5. Confirme tocando em "Adicionar"
+  6. O ícone da Portal Demo aparecerá na tela inicial!
+
+  ── NO iPHONE (Safari): ────────────────────────────────────────────
+  1. Abra o Safari (obrigatório — não funciona no Chrome no iPhone)
+  2. Acesse:  http://SEU-IP:8080/
+  3. Toque no botão de compartilhar (quadrado com seta ↑) na barra inferior
+  4. Role a lista de opções até encontrar "Adicionar à Tela de Início"
+  5. Toque em "Adicionar" (canto superior direito)
+  6. O ícone aparecerá na tela inicial!
+
+  ── ATIVAR NOTIFICAÇÕES (recomendado para a Fornecedor Beta): ────────────────
+  1. Após fazer login no sistema, um banner aparecerá perguntando:
+     "Ativar notificações?"
+  2. Toque em "Ativar"
+  3. Confirme a permissão quando o celular perguntar
+  4. Pronto! Você receberá alertas quando a Cliente Alpha fizer pedidos,
+     mesmo com o app em segundo plano.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  5. INSTALAR O APP NO CELULAR DA Cliente Alpha
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  A Cliente Alpha instala da mesma forma que a Fornecedor Beta (seção 4 acima),
+  usando o link que você enviar.
+
+  Dica: a página http://SEU-IP:8080/acesso-cliente.html
+  já tem as instruções de instalação visual para mostrar à Cliente Alpha.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  6. CREDENCIAIS DE ACESSO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Fornecedor Beta (administradora):
+  ┌─────────────────────────────────────────┐
+  │  E-mail:  admin@fornecedor.demo     │
+  │  Senha:   Demo@12345                     │
+  │  Perfil:  SUPPLIER_ADMIN (acesso total)    │
+  └─────────────────────────────────────────┘
+  ⚠ TROQUE ESTA SENHA após o primeiro acesso!
+
+  Cliente Alpha:
+  • Cadastro feito pela própria Cliente Alpha na tela de login
+    (aba "Cadastro Cliente Alpha"), OU
+  • Cadastro criado pela Fornecedor Beta no painel de usuários.
+
+  PERFIS DE ACESSO:
+  • Cliente Alpha       — cria pedidos, acompanha status
+  • Fornecedor Beta        — atualiza status de produção e entrega
+  • SUPPLIER_ADMIN  — acesso total, gerencia usuários
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  7. PERGUNTAS FREQUENTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ❓ A Cliente Alpha está em outra rede (trabalho, 4G) e não consegue acessar.
+  ✅ Isso acontece porque o sistema fica na rede local da Fornecedor Beta.
+     Solução gratuita: instale o Ngrok (ngrok.com) e execute:
+       ngrok http 8080
+     Ele gerará um link público tipo https://abc123.ngrok.io
+     Envie esse link para a Cliente Alpha. Precisa ser renovado a cada sessão.
+
+  ❓ Esqueci a senha ou preciso redefinir.
+  ✅ Entre em contato com a administradora (SUPPLIER_ADMIN) para resetar.
+
+  ❓ O sistema estava funcionando e parou de abrir.
+  ✅ Verifique se o servidor ainda está rodando (janela preta).
+     Se fechou, abra novamente o iniciar-sistema.bat.
+
+  ❓ O ícone do atalho sumiu da área de trabalho.
+  ✅ Execute novamente o INSTALAR-ATALHO.bat para recriar.
+
+  ❓ Mudei o roteador/Wi-Fi e o IP mudou, a Cliente Alpha não consegue mais acessar.
+  ✅ Repita o passo 3 (descubra o novo IP com ipconfig e envie para a Cliente Alpha).
+
+  ❓ As notificações não estão chegando no celular.
+  ✅ Verifique se a permissão de notificação está ativada:
+     Android: Configurações > Aplicativos > Chrome > Notificações
+     iPhone:  Configurações > Safari > [site] > Notificações
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SUPORTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Sistema desenvolvido exclusivamente para
+  Fornecedor Beta e Personalização + Cliente Alpha.
+
+═══════════════════════════════════════════════════════════════════════
+
+
+
+

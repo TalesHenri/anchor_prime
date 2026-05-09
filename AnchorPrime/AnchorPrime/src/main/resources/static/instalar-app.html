@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instalar App — Portal Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #003247 0%, #005a7a 60%, #c2185b 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px 32px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .logo {
+      width: 100px;
+      height: 100px;
+      border-radius: 22px;
+      margin: 0 auto 24px;
+      display: block;
+      object-fit: cover;
+      box-shadow: 0 4px 20px rgba(0,50,71,0.2);
+    }
+    h1 {
+      font-size: 22px;
+      color: #003247;
+      margin-bottom: 8px;
+    }
+    p {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+    .btn-install {
+      background: linear-gradient(135deg, #003247, #005a7a);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 32px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: opacity 0.2s;
+    }
+    .btn-install:hover { opacity: 0.9; }
+    .btn-install:disabled { opacity: 0.5; cursor: default; }
+    .btn-abrir {
+      background: #f5f5f5;
+      color: #333;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 32px;
+      font-size: 15px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    .btn-abrir:hover { background: #eee; }
+    .instrucoes {
+      display: none;
+      background: #f0f8ff;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 20px;
+      text-align: left;
+    }
+    .instrucoes h3 { color: #003247; margin-bottom: 12px; font-size: 15px; }
+    .instrucoes ol { padding-left: 20px; color: #444; font-size: 14px; line-height: 1.8; }
+    .badge {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    #status {
+      font-size: 13px;
+      color: #888;
+      margin-top: 16px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <img src="/portal-icon.png" alt="Portal Demo" class="logo" onerror="this.style.display='none'">
+  <div class="badge">✓ Sistema disponível</div>
+  <h1>Portal Demo</h1>
+  <p>Adicione o sistema à tela inicial do seu celular para acessar rapidamente, como um aplicativo.</p>
+
+  <button class="btn-install" id="btnInstall" onclick="instalar()">
+    <span>📲</span> Adicionar à Tela Inicial
+  </button>
+  <button class="btn-abrir" onclick="window.location.href='/'">
+    Abrir o Sistema Agora
+  </button>
+
+  <div class="instrucoes" id="instrucoes">
+    <h3>📱 Como instalar no iPhone / Safari:</h3>
+    <ol>
+      <li>Toque no botão <strong>Compartilhar</strong> (ícone de seta para cima)</li>
+      <li>Role a lista e toque em <strong>"Adicionar à Tela de Início"</strong></li>
+      <li>Toque em <strong>Adicionar</strong> no canto superior direito</li>
+      <li>O ícone "Portal Demo" aparecerá na sua tela inicial</li>
+    </ol>
+  </div>
+
+  <div id="status"></div>
+</div>
+
+<script>
+  let deferredPrompt = null;
+  const btnInstall = document.getElementById('btnInstall');
+  const status = document.getElementById('status');
+  const instrucoes = document.getElementById('instrucoes');
+
+  // Detectar se PWA já está instalado
+  if (window.matchMedia('(display-mode: standalone)').matches) {
+    window.location.href = '/';
+  }
+
+  // Capturar evento de instalação (Chrome Android / Edge)
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    btnInstall.disabled = false;
+    status.textContent = 'Pronto para instalar!';
+  });
+
+  function instalar() {
+    if (deferredPrompt) {
+      // Chrome/Android — prompt nativo
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then((result) => {
+        if (result.outcome === 'accepted') {
+          status.textContent = '✓ Instalado! Procure o ícone na sua tela inicial.';
+          btnInstall.disabled = true;
+          btnInstall.textContent = '✓ Instalado!';
+        }
+        deferredPrompt = null;
+      });
+    } else {
+      // iPhone/Safari — mostrar instruções manuais
+      instrucoes.style.display = 'block';
+      instrucoes.scrollIntoView({ behavior: 'smooth' });
+      status.textContent = 'Siga as instruções abaixo para instalar no iPhone.';
+    }
+  }
+
+  // Verificar se instalação foi concluída
+  window.addEventListener('appinstalled', () => {
+    status.textContent = '✓ Aplicativo instalado com sucesso!';
+    btnInstall.disabled = true;
+  });
+</script>
+</body>
+</html>
+
+
+

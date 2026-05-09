@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: portal_demo_postgres
+    environment:
+      POSTGRES_DB: portal_demo
+      POSTGRES_USER: demo_user
+      POSTGRES_PASSWORD: demo_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - portal_demo_pgdata:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: portal_demo_rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+volumes:
+  portal_demo_pgdata:
+

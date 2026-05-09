@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#003247">
+    <title>Portal Demo | Controle de Brindes</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="shell">
+    <section class="brand-panel">
+        <div class="login-brand-copy login-brand-copy-top">
+            <strong>Portal de relacionamentos</strong>
+            <span>Controle de brindes corporativos</span>
+        </div>
+        <div class="brand-line">
+            <div class="anchor-mark">⚓</div>
+            <div>
+                <strong>Cliente Alpha</strong>
+            </div>
+        </div>
+        <div class="connector"></div>
+        <div class="brand-line Fornecedor Beta">
+            <img class="supplier-login-logo" src="/fornecedor-logo.png" alt="Fornecedor Beta e personalização">
+            <div>
+                <strong>Fornecedor Beta</strong>
+                <span>design e personalização</span>
+            </div>
+        </div>
+    </section><section id="auth" class="auth-card">
+        <div class="tabs">
+            <button class="tab active" data-auth-tab="login">Entrar</button>
+            <button class="tab" data-auth-tab="cadastro">Cadastro Cliente Alpha</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+            <h1>Controle de brindes</h1>
+            <label>E-mail
+                <input name="identificador" autocomplete="username" required>
+            </label>
+            <label>Senha
+                <input name="senha" type="password" autocomplete="current-password" required>
+            </label>
+            <button type="submit">Entrar</button>
+            <small>Acesso inicial Fornecedor Beta: admin@fornecedor.demo / Demo@12345</small>
+        </form>
+
+        <form id="cadastroForm" class="auth-form hidden">
+            <h1>Criar acesso Cliente Alpha</h1>
+            <label>Nome
+                <input name="nome" required>
+            </label>
+            <label>E-mail
+                <input name="email" type="email" required>
+            </label>
+            <label>Senha
+                <input name="senha" type="password" required>
+            </label>
+            <button type="submit">Criar e entrar</button>
+        </form>
+    </section>
+
+    <section id="app" class="workspace hidden">
+        <div class="app-hero">
+            <img src="/topo-demo-portal.png" alt="Cliente Alpha e Fornecedor Beta">
+        </div>
+
+        <header class="topbar">
+            <div>
+                <span id="empresaBadge" class="badge"></span>
+                <h1>Controle de brindes</h1>
+            </div>
+            <div class="top-actions">
+                <button id="alertButton" class="icon-button" title="Alertas">🔔 <span id="alertCount">0</span></button>
+                <button id="historyButton" class="ghost" type="button">Histórico</button>
+                <button id="logoutButton" class="ghost">Sair</button>
+            </div>
+        </header>
+
+        <section id="adminActions" class="admin-actions hidden">
+            <button id="newUserButton" class="add-line-button" type="button"><span>+</span> Inserir acesso Fornecedor Beta</button>
+            <button id="manageUsersButton" class="ghost" type="button">Gerenciar perfis</button>
+        </section>
+
+        <section id="usersPanel" class="users-panel hidden">
+            <h2>Cadastros</h2>
+            <form id="supplierUserForm" class="user-form hidden">
+                <label>Nome
+                    <input name="nome" required>
+                </label>
+                <label>E-mail
+                    <input name="email" type="email" required>
+                </label>
+                <label>Senha
+                    <input name="senha" type="password" required>
+                </label>
+                <button type="submit">Confirmar acesso</button>
+            </form>
+            <div id="usersList"></div>
+        </section>
+
+        <section id="alertPanel" class="alert-panel hidden"></section>
+
+        <form id="pedidoForm" class="pedido-form">
+            <input type="hidden" name="id">
+            <label>Propósito
+                <input name="proposito" required>
+            </label>
+            <label>Marca
+                <input name="marca" list="marcaOptions" autocomplete="off" required>
+            </label>
+            <label>Item
+                <input name="item" list="itemOptions" autocomplete="off" required>
+            </label>
+            <label>Cor
+                <input name="cor">
+            </label>
+            <label>Quantidade
+                <input name="quantidade" type="number" min="1" required>
+            </label>
+            <label>Valor unitário
+                <input name="valorUnitario" type="number" min="0" step="0.01" required>
+            </label>
+            <label>Data de entrega
+                <input name="dataEntrega" type="date">
+            </label>
+            <button id="submitPedido" type="submit">Confirmar</button>
+            <button id="cancelEdit" type="button" class="ghost hidden">Cancelar</button>
+            <datalist id="marcaOptions"></datalist>
+            <datalist id="itemOptions"></datalist>
+        </form>
+
+        <section id="historyPanel" class="history-panel hidden">
+            <div class="history-toolbar">
+                <h2>Histórico anual</h2>
+                <label>Ano
+                    <input id="historyYear" type="number" min="2026" step="1">
+                </label>
+                <button id="loadHistoryButton" type="button">Buscar</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Propósito</th>
+                        <th>Solicitante</th>
+                        <th>Mês solicitado</th>
+                        <th>Marca</th>
+                        <th>Item</th>
+                        <th>Cor</th>
+                        <th>Quantidade</th>
+                        <th>Valor unitário</th>
+                        <th>Valor Total</th>
+                        <th>Data de entrega</th>
+                        <th>Status</th>
+                        <th>Status do pagamento</th>
+                        <th>Atualizado</th>
+                    </tr>
+                    </thead>
+                    <tbody id="historyBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <div id="activeTable" class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Propósito</th>
+                    <th>Solicitante</th>
+                    <th>Mês solicitado</th>
+                    <th>Marca</th>
+                    <th>Item</th>
+                    <th>Cor</th>
+                    <th>Quantidade</th>
+                    <th>Valor unitário</th>
+                    <th>Valor Total</th>
+                    <th>Data de entrega</th>
+                    <th>Status</th>
+                    <th>Status do pagamento</th>
+                    <th>Atualizado</th>
+                    <th>Ações</th>
+                </tr>
+                </thead>
+                <tbody id="pedidosBody"></tbody>
+            </table>
+        </div>
+
+    </section>
+</main>
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
